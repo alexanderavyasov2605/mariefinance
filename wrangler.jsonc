@@ -13,7 +13,7 @@
     {
       "binding": "DB",
       "database_name": "marie-finance",
-      "database_id": "00000000-0000-4000-8000-000000000000",
+      "database_id": "c008f5d3-105d-4188-a96a-d971f4753946",
       "migrations_dir": "./migrations"
     }
   ],
