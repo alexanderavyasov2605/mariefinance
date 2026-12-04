@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f2eee4"><meta name="description" content="MARIÉ. Доходы, расходы и предоплаты студии."><title>MARIÉ · Кабинет студии</title><link rel="stylesheet" href="/marie/style.css"><script src="https://telegram.org/js/telegram-web-app.js?65" defer></script><script type="module" src="/marie/app.mjs"></script></head>
+<body><div class="shell">
+<header class="header"><a class="brand" href="/mini.html" aria-label="MARIÉ, главная">MARIÉ<span>✦</span></a><p class="brand-desc">NAIL STUDIO<br><b>Рабочий кабинет</b></p><span class="mode" id="mode">Синхронизация</span></header>
+<main>
+<section id="gate" class="gate" aria-labelledby="gateTitle" hidden><p class="eyebrow">ВХОД В СТУДИЮ</p><h1 id="gateTitle">Учёт MARIÉ</h1><p id="gateText" role="status"></p><div id="accessCode" class="access-code" hidden><label>Твой Telegram ID<input id="telegramId" readonly></label><button id="copyId" type="button">Копировать ID</button><small id="copyStatus" role="status"></small></div><div class="row"><a id="openBot" class="gate-link" href="https://t.me/mariefinancebot" target="_top" hidden>Открыть в Telegram</a><button type="button" id="retry" hidden>Попробовать снова</button></div></section>
+<div id="workspace" hidden>
+<div id="connection" class="connection" hidden><span class="connection-mark" aria-hidden="true"></span><p>Чтобы сохранять записи, открой кабинет через подключённого бота в Telegram.</p></div>
+<div class="flash" id="flash" role="status"></div><div class="recovery" id="recovery" hidden><p>В этом браузере остались записи из прежней версии. Они не перенесены автоматически.</p><button id="recoverLocal" type="button">Скачать резервную копию</button></div>
+<section id="dashboard" aria-labelledby="dashTitle">
+<div class="intro"><div><p class="eyebrow">ОБЗОР СТУДИИ</p><h1 id="dashTitle">Финансы</h1></div><label class="period">Период<input id="month" type="month" required min="2000-01" max="2099-12"></label></div>
+<div class="hero"><div class="hero-inner"><p>Осталось за месяц</p><strong id="net">—</strong><small>Поступления минус расходы и возвраты</small></div><svg aria-hidden="true" class="hero-mark" width="95" height="90" viewBox="0 0 95 90"><path fill="none" stroke="currentColor" stroke-width="1.2" d="M18 65h58M25 59V42h9v17m8 0V32h9v27m8 0V17h9v42M12 73h70M10 30c38 12 45-10 73-16"/></svg></div>
+<div class="metrics" id="metrics"></div><div id="financeEmpty" class="panel blank"><span class="blank-mark" aria-hidden="true">✦</span><div><h2>Здесь будут твои данные</h2><p>Доходы, расходы и графики появятся после первой денежной операции.</p></div></div><div id="chartPanels" hidden>
+<div class="panel"><div class="panel-title"><div><h2>Деньги по дням</h2><p>Группы столбиков показывают реальные оплаты.</p></div></div><div class="legend"><span>Поступления</span><span>Расходы</span><span>Возвраты</span></div><div id="chart"></div><p class="chart-caption" id="chartCaption" aria-live="polite"></p></div>
+<div class="details-grid"><div class="panel"><h2>На что ушли деньги</h2><div class="bars" id="expenseBars"></div></div><div class="panel"><h2>Выручка по услугам</h2><p class="muted">По выполненным визитам, не по дате оплаты.</p><div class="bars" id="serviceBars"></div></div></div>
+<div class="panel"><h2>По способам оплаты</h2><div class="bars" id="channelBars"></div><div class="row"><button id="export" type="button">Скачать CSV</button></div><small>В отчёте только денежные операции выбранного месяца.</small></div></div>
+</section>
+<section id="calendar" aria-labelledby="calendarTitle" hidden>
+<div class="calendar-intro"><div><p class="eyebrow">РАСПИСАНИЕ СТУДИИ</p><h1 id="calendarTitle" tabindex="-1">Календарь</h1><p class="cal-sub">Визиты, время и оплаты в одной записи.</p></div><svg class="calendar-flower" viewBox="0 0 100 100" width="90" height="90" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3"><path d="M50 50C25 39 40 8 50 12c10-4 25 27 0 38Zm0 0c12-26 44-14 40-2 5 10-24 27-40 2Zm0 0c26 13 13 44 2 41-10 5-28-24-2-41Zm0 0C36 74 7 60 11 49c-4-11 26-26 39 1Z"/><circle cx="50" cy="50" r="5"/><path d="M14 24h11m-5.5-5.5v11m57 49h11m-5.5-5.5v11"/></g></svg></div>
+<div class="calendar-layout">
+<div class="panel cal-panel">
+<div class="cal-toolbar"><button id="prevMonth" type="button" aria-label="Предыдущий месяц"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><h2 id="calendarMonth" aria-live="polite"></h2><button id="nextMonth" type="button" aria-label="Следующий месяц"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button></div>
+<div class="weekdays" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div><div id="calendarGrid" class="cal-grid" role="group" aria-label="Дни месяца"></div>
+<div class="calendar-footer"><span><i></i> Есть запись</span><button id="calToday" type="button">Сегодня</button></div>
+</div>
+<div class="panel agenda-panel" id="dayPanel">
+<div class="day-head"><div><p class="eyebrow">РАСПИСАНИЕ ДНЯ</p><h2 id="agendaTitle" aria-live="polite" tabindex="-1"></h2></div><button class="primary" type="button" id="book">＋ Записать клиента</button></div>
+<div class="day-meta"><span>Время Ташкента</span><div><button id="prevDay" type="button" aria-label="Предыдущий день">‹</button><button id="nextDay" type="button" aria-label="Следующий день">›</button></div></div>
+<form id="bookingForm" class="booking-form" aria-labelledby="bookingTitle" hidden>
+<h3 id="bookingTitle">Новая запись</h3>
+<div class="field-grid"><label>Имя клиента<input id="bookClient" type="text" required maxlength="70" placeholder="Имя или псевдоним"></label><label>Услуга<select id="bookService"></select></label>
+<label>Дата<input id="bookDate" type="date" min="2000-01-01" max="2099-12-31" required></label><label>Время начала<input id="bookTime" type="time" step="60" required></label>
+<label>Длительность, мин<input id="bookDuration" type="number" inputmode="numeric" min="15" max="480" step="1" required></label><label>Статус<select id="bookStatus"><option value="planned">Запланирован</option><option value="done">Выполнен</option><option value="cancelled">Отменён</option></select></label></div>
+<div class="row booking-actions"><button class="primary" type="submit" id="saveBooking">Сохранить запись</button><button type="button" id="cancelBooking">Закрыть</button><button type="button" id="bookingPayments" hidden>К оплатам</button></div>
+<p id="bookingNotice" class="muted" hidden>Для сохранения нужно войти в кабинет владельца.</p><p id="bookingMessage" class="form-message" role="alert"></p>
+</form>
+<p id="agendaSummary" class="day-hint"></p><div id="agenda" class="day-scroll" tabindex="0" role="region" aria-label="Сетка времени"></div><div id="outsideAgenda" class="outside-agenda" hidden></div>
+</div>
+</div></section>
+<section id="history" aria-labelledby="histTitle" hidden><p class="eyebrow">Финансы / журнал</p><h1 id="histTitle" tabindex="-1">История</h1><div class="panel history-controls"><label>Показать<select id="filter"><option value="all">Визиты и расходы</option><option value="visit">Визиты</option><option value="expense">Расходы</option><option value="unpaid">Долги по выполненным визитам · все даты</option></select></label><label>Найти запись<input id="search" type="search" placeholder="Услуга, категория или имя" maxlength="80"></label><p class="muted" id="historyPeriod"></p></div><div id="historyList" class="history-list"></div></section>
+<section id="entry" aria-labelledby="entryTitle" hidden><p class="eyebrow">Финансы / запись</p><h1 id="entryTitle" tabindex="-1">Новая запись</h1><form id="entryForm" class="panel">
+<div class="field-grid"><label>Что записываем<select id="kind"><option value="visit">Визит / оплата</option><option value="expense">Расход</option></select></label><label id="dateLabel"><span>Дата визита</span><input type="date" id="date" required min="2000-01-01" max="2099-12-31"></label><label>Категория<select id="category" required></select></label><label id="amountLabel"><span>Цена услуги, сум</span><input type="number" inputmode="numeric" id="amount" min="1" max="1000000000" step="1" required></label>
+<div id="visitFields" class="span field-grid"><label>Имя или псевдоним<input id="client" maxlength="70" placeholder="Необязательно"></label><label>Статус визита<select id="visitStatus"><option value="done">Выполнен</option><option value="planned">Запланирован</option><option value="cancelled">Отменён</option></select></label><label>Время начала<input type="time" id="visitTime" step="60"></label><label>Длительность, мин<input type="number" id="visitDuration" min="15" max="480" step="1" inputmode="numeric"></label></div><label id="expenseFields" hidden>Способ оплаты<select id="expenseMethod"></select></label></div>
+<div id="paymentFields"><div class="entry-summary"><div><b>Оплаты по визиту</b><p>Укажи только полученные деньги. Предоплата входит в цену услуги.</p></div><button type="button" id="fillPaid">Записать остаток</button></div>
+<div class="pay-grid" id="payGrid"></div><p class="remaining" id="remaining"></p></div>
+<label class="note-field">Заметка<textarea id="note" rows="2" maxlength="240" placeholder="Необязательно"></textarea></label>
+<div class="row"><button class="primary" type="submit" id="save">Сохранить</button><button type="button" id="cancel">Отмена</button><button type="button" id="remove" class="danger" hidden>Удалить</button></div><p class="muted" id="formLock" hidden>Сохранение доступно после входа.</p><p class="form-message" id="formMessage" role="status"></p>
+<div class="confirm" id="confirm" hidden><p>Удалить запись и связанные с ней оплаты?</p><div class="row"><button type="button" class="danger" id="confirmDelete">Да, удалить</button><button type="button" id="cancelDelete">Оставить запись</button></div></div>
+</form></section>
+<nav class="tabs" aria-label="Разделы">
+<button type="button" data-view="calendar" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v15H3z M7 3v6m10-6v6M3 11h18m-12 4h1m4 0h1m-6 3h1"/></svg>Календарь</button>
+<button type="button" data-view="dashboard" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 16v-5m6 5V5m6 11V8"/></svg>Финансы</button>
+<button type="button" data-view="entry" aria-pressed="false" class="tab-add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Добавить</button>
+<button type="button" data-view="history" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6z M9 8h6m-6 4h6m-6 4h4"/></svg>История</button></nav>
+</div></main>
+</div></body></html>
